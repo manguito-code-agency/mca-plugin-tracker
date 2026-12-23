@@ -1,0 +1,129 @@
+{
+  "schema": 1,
+  "name": "tracker",
+  "version": "0.1.0",
+  "description": "Reads and updates issues in Linear or GitHub Issues",
+  "license": "MIT",
+  "minKit": "0.3.1",
+  "harnesses": ["claude", "antigravity"],
+  "recommend": {
+    "any": [
+      { "gitRemoteHost": "github.com" },
+      { "tool": "linear" },
+      { "connector": "linear" }
+    ]
+  },
+  "requires": [
+    {
+      "kind": "config",
+      "key": "adapter",
+      "type": "choice",
+      "choices": ["github", "linear", "linear-mcp"],
+      "prompt": "Tracker: github (gh), linear (linear CLI, the default for Linear) or linear-mcp (Linear without a CLI)?"
+    },
+    {
+      "kind": "config",
+      "key": "workspace",
+      "type": "slug",
+      "max": 64,
+      "prompt": "Linear workspace slug (the name in linear.app/<slug>)",
+      "when": { "config": "adapter", "is": "linear" }
+    },
+    {
+      "kind": "config",
+      "key": "team",
+      "type": "slug",
+      "max": 64,
+      "prompt": "Linear team key, for example ENG",
+      "when": { "config": "adapter", "is": "linear" }
+    },
+    {
+      "kind": "config",
+      "key": "mcp-team",
+      "type": "slug",
+      "max": 64,
+      "prompt": "Linear team key, for example ENG",
+      "when": { "config": "adapter", "is": "linear-mcp" }
+    },
+    {
+      "kind": "tool",
+      "name": "gh",
+      "versionArg": "--version",
+      "min": "2.40.0",
+      "when": { "config": "adapter", "is": "github" },
+      "help": {
+        "darwin": {
+          "link": "https://cli.github.com",
+          "command": "brew install gh"
+        },
+        "any": { "link": "https://cli.github.com" }
+      }
+    },
+    {
+      "kind": "auth",
+      "name": "gh sign-in",
+      "check": ["gh", "auth", "status", "--hostname", "github.com"],
+      "when": { "config": "adapter", "is": "github" },
+      "help": { "any": { "command": "gh auth login" } }
+    },
+    {
+      "kind": "tool",
+      "name": "linear",
+      "versionArg": "--version",
+      "min": "4.1.0",
+      "when": { "config": "adapter", "is": "linear" },
+      "help": {
+        "darwin": {
+          "link": "https://github.com/schpet/linear-cli",
+          "command": "brew install schpet/tap/linear"
+        },
+        "any": { "link": "https://github.com/schpet/linear-cli/releases" }
+      }
+    },
+    {
+      "kind": "auth",
+      "name": "linear sign-in",
+      "check": ["linear", "auth", "whoami"],
+      "when": { "config": "adapter", "is": "linear" },
+      "help": { "any": { "command": "linear auth login" } }
+    },
+    {
+      "kind": "mcp",
+      "connector": "linear",
+      "when": { "config": "adapter", "is": "linear-mcp" },
+      "help": {
+        "claude": { "command": "/mcp" },
+        "antigravity": { "link": "https://linear.app/docs/mcp" }
+      }
+    }
+  ],
+  "contributes": {
+    "rules": ["rules/tracker.md"],
+    "skills": ["skills/*"],
+    "connectors": [
+      {
+        "name": "linear",
+        "type": "http",
+        "url": "https://mcp.linear.app/mcp",
+        "when": { "config": "adapter", "is": "linear-mcp" }
+      }
+    ],
+    "commands": { "setup": "bin/setup.mjs", "test": "bin/check.mjs" }
+  },
+  "provides": {
+    "tracker": {
+      "script": "bin/provide.mjs",
+      "jobs": [
+        "list",
+        "get",
+        "create",
+        "comment",
+        "progress",
+        "link-pr",
+        "move",
+        "pending",
+        "send"
+      ]
+    }
+  }
+}

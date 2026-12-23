@@ -1,0 +1,24 @@
+{
+  "name": "mca-plugin-tracker",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Reads and updates issues in Linear or GitHub Issues",
+  "type": "module",
+  "license": "MIT",
+  "author": "ManguitoDeveloper",
+  "engines": {
+    "node": ">=22"
+  },
+  "packageManager": "pnpm@11.9.0",
+  "scripts": {
+    "test": "node --test",
+    "lint": "eslint .",
+    "format:check": "prettier --check .",
+    "validate": "pnpm lint && pnpm format:check && pnpm test"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.16.0",
+    "prettier": "^3.10.1"
+  }
+}
