@@ -1,3 +1,8 @@
+<picture>
+  <source media="(max-width: 767px)" srcset="docs/banner-phone.webp">
+  <img src="docs/banner.webp" width="100%" alt="mca-plugin-tracker. Reads and updates your issues in Linear or GitHub Issues.">
+</picture>
+
 # mca-plugin-tracker
 
 A plugin for [manguito-code-agency](https://github.com/manguito-code-agency/manguito-code-agency) that reads and updates issues in Linear or GitHub Issues from your coding agent.
