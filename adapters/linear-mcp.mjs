@@ -50,7 +50,9 @@ function idOf(raw) {
 export function mcpAdapter({ seam }) {
   const team = () =>
     seam.config.mcpTeam ||
-    refuse("the Linear team is not set; run plugin add again");
+    refuse(
+      "the Linear team is not set; run mca plugin update tracker --plugin-config tracker.mcp-team=<team>",
+    );
 
   const commentsCall = (issue) => call("list_comments", { issueId: issue });
   const issueCall = (issue) => call("get_issue", { id: issue });

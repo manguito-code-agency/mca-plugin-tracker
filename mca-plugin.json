@@ -4,7 +4,7 @@
   "version": "0.1.0",
   "description": "Reads and updates issues in Linear or GitHub Issues",
   "license": "MIT",
-  "minKit": "0.3.1",
+  "minKit": "0.3.8",
   "harnesses": ["claude", "antigravity"],
   "recommend": {
     "any": [
@@ -19,14 +19,20 @@
       "key": "adapter",
       "type": "choice",
       "choices": ["github", "linear", "linear-mcp"],
-      "prompt": "Tracker: github (gh), linear (linear CLI, the default for Linear) or linear-mcp (Linear without a CLI)?"
+      "labels": {
+        "github": "GitHub Issues, through the gh program",
+        "linear": "Linear, through the linear program",
+        "linear-mcp": "Linear with no program; you sign in in your agent app"
+      },
+      "default": "github",
+      "prompt": "Where are your issues?"
     },
     {
       "kind": "config",
       "key": "workspace",
       "type": "slug",
       "max": 64,
-      "prompt": "Linear workspace slug (the name in linear.app/<slug>)",
+      "prompt": "Your Linear workspace name, as in linear.app/<name>",
       "when": { "config": "adapter", "is": "linear" }
     },
     {
@@ -34,7 +40,7 @@
       "key": "team",
       "type": "slug",
       "max": 64,
-      "prompt": "Linear team key, for example ENG",
+      "prompt": "Your Linear team key, for example ENG",
       "when": { "config": "adapter", "is": "linear" }
     },
     {
@@ -42,7 +48,7 @@
       "key": "mcp-team",
       "type": "slug",
       "max": 64,
-      "prompt": "Linear team key, for example ENG",
+      "prompt": "Your Linear team key, for example ENG",
       "when": { "config": "adapter", "is": "linear-mcp" }
     },
     {
@@ -97,6 +103,7 @@
       }
     }
   ],
+  "afterInstall": "setup",
   "contributes": {
     "rules": ["rules/tracker.md"],
     "skills": ["skills/*"],

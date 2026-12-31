@@ -75,7 +75,9 @@ export function informed(raw) {
 export function linearAdapter({ run, seam }) {
   const { team, workspace } = seam.config;
   if (!team || !workspace) {
-    refuse("the Linear team or workspace is not set; run plugin add again");
+    refuse(
+      "the Linear team or workspace is not set; run mca plugin update tracker --plugin-config tracker.team=<team> --plugin-config tracker.workspace=<workspace>",
+    );
   }
 
   async function linear(args, input) {

@@ -20,9 +20,9 @@ A plugin for [manguito-code-agency](https://github.com/manguito-code-agency/mang
 mca plugin add tracker
 ```
 
-`mca` is the kit's installer and is not on your PATH. Run it as `node <engine>/current/bin/mca.mjs`, the line `mca init` prints; by default `<engine>` is `~/Documents/Projects/.manguito-code-agency`.
+If `mca` is not found, run it as `node <engine>/current/bin/mca.mjs`, the line `mca init` prints; by default `<engine>` is `~/Documents/Projects/.manguito-code-agency`.
 
-You can also pick the plugin in `mca plugins`. It needs kit 0.3.1 or newer.
+GitHub Issues is the usual choice. In your own terminal, setup starts by itself after the install and checks your sign-in. A script, an agent or `--yes` needs every setting given with `--plugin-config`; the install then prints the line to run. You can also pick the plugin in `mca plugins`. It needs kit 0.3.8 or newer.
 
 ## Requirements
 
@@ -47,7 +47,7 @@ node .agents/core/bin/mca.mjs plugin tracker setup
 node .agents/core/bin/mca.mjs plugin tracker test
 ```
 
-`setup` prints the sign-in steps and checks the sign-in. `test` reads, never writes. With `linear-mcp` neither can check anything, because the sign-in lives in the harness.
+Setup runs by itself when you install in your own terminal; run it again any time. `setup` checks the sign-in and, when something is missing, says the one thing to do. `test` reads, never writes. With `linear-mcp` neither can check anything, because the sign-in lives in the harness.
 
 Settings asked at install: the adapter; for `linear` the workspace slug and team key; for `linear-mcp` the team key. They are kept in `~/.config/mca/tracker.json`.
 
