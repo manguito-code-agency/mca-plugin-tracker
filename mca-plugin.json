@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "tracker",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Reads and updates issues in Linear or GitHub Issues",
   "license": "MIT",
   "minKit": "0.3.8",
